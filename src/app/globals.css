@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Kertas, tinta, dan huruf sama dengan Aksantara dan Pembatik.
+   Merah dan nila hanya untuk pintu masing-masing; payungnya memakai warna kain Alas-alasan. */
+@theme {
+  --color-aksantara: #cb1f25;
+  --color-aksantara-dark: #a3171c;
+  --color-pembatik: #223f7a;
+  --color-pembatik-dark: #16264d;
+  --color-kain: #0f1a30;
+  --color-soga: #c47a45;
+  --color-ink: #17110c;
+  --color-muted: #5f564c;
+  --color-line: #dfd3bd;
+  --color-paper: #f5eddf;
+  --color-mori: #fffaf0;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-bold transition-colors;
+  }
+  .h2 {
+    @apply text-balance text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl;
+  }
+  .tautan {
+    @apply font-bold underline underline-offset-4 hover:no-underline;
+  }
+  /* Pilihan di atas bidang berwarna */
+  .pilihan {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/45 px-3.5 text-sm font-bold text-white transition-colors hover:bg-white/15;
+  }
+  .pilihan[aria-pressed="true"] {
+    @apply border-white bg-white text-ink;
+  }
+}

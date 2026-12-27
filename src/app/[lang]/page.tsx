@@ -1,0 +1,185 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import CobaAksara from "@/components/CobaAksara";
+import CobaBatik from "@/components/CobaBatik";
+import { AKSANTARA, DATASET, KONTAK, PEMBATIK, SITE } from "@/lib/config";
+import { alternates, localePath, translator } from "@/lib/i18n";
+import { getLang } from "@/lib/lang";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { alternates: alternates(await getLang(), "/") };
+}
+
+export default async function Beranda() {
+  const lang = await getLang();
+  const t = translator(lang);
+  const ke = (situs: string, p: string) => situs + (localePath(lang, p) === "/" ? "" : localePath(lang, p));
+
+  // Satu baris per tujuan: [judul, [teks Aksantara, alamat], [teks Pembatik, alamat]]
+  const tujuan: [string, [string, string], [string, string]][] = [
+    [
+      t("Mengenali", "Learn"),
+      [t("Sejarah, wilayah, dan tabel huruf tiap aksara", "The history, region and letters of each script"), "/aksara"],
+      [t("Ensiklopedia motif, daerah, dan teknik batik", "An encyclopedia of batik motifs, regions and techniques"), "/motif"],
+    ],
+    [
+      t("Berkarya", "Take part"),
+      [t("Menyumbang tulisan tangan untuk dataset", "Donate handwriting to the dataset"), "/kontribusi"],
+      [t("Merancang pola atau mengubah foto menjadi batik", "Design a pattern or turn a photo into batik"), "/pola"],
+    ],
+    [
+      t("Meneliti", "Research"),
+      [t("Dataset terbuka dan 7 publikasi", "An open dataset and 7 publications"), "/publikasi"],
+      [t("118 pola arsip sebelum 1891 dan 2 publikasi", "118 archive patterns from before 1891 and 2 publications"), "/publikasi"],
+    ],
+  ];
+
+  const status = [
+    {
+      judul: t("Sudah bisa dipakai", "Ready to use"),
+      isi: [
+        t("Pengumpulan tulisan tangan dan rilis dataset", "Handwriting collection and dataset releases"),
+        t("Generator pola batik, dengan aturan gambar dan bukan model AI", "The batik pattern generator, which follows drawing rules and is not an AI model"),
+        t("Ensiklopedia aksara dan batik", "The script and batik encyclopedias"),
+      ],
+    },
+    {
+      judul: t("Masih uji coba", "Experimental"),
+      isi: [
+        t("Pembacaan aksara dari foto. Modelnya baru mengenal aksara Jawa dasar dan belum bisa diandalkan untuk tulisan tangan", "Reading scripts from photos. The model only knows basic Javanese letters and is not yet reliable on handwriting"),
+        t("Transfer gaya batik. Modelnya dilatih dengan lukisan umum, belum khusus batik", "Batik style transfer. The model was trained on general paintings, not on batik"),
+      ],
+    },
+    {
+      judul: t("Butuh bantuan ahli", "Needs expert help"),
+      isi: [
+        t("Peninjauan makna motif dan isi ensiklopedia batik", "Reviewing motif meanings and the batik encyclopedia"),
+        t("Peninjauan daftar kata dan bentuk huruf aksara daerah", "Reviewing the word lists and letter shapes of regional scripts"),
+      ],
+    },
+  ];
+
+  return (
+    <>
+      <section className="bg-kain text-white lg:grid lg:min-h-[38rem] lg:grid-cols-[1fr_1.1fr]">
+        <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-12">
+          <h1 className="text-balance text-5xl font-extrabold leading-[1.02] tracking-tight xl:text-6xl">{t("Sehelai kain, sebaris aksara.", "One cloth, one line of script.")}</h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">
+            {t(
+              `Batik dan aksara daerah sejak dulu berbagi tempat yang sama. ${SITE.name} menaungi dua proyek yang membantu keduanya tetap dikenal, dipakai, dan diteliti, dengan bantuan AI.`,
+              `Batik and regional scripts have long shared the same space. ${SITE.name} is home to two projects that help keep both known, used and studied, with the help of AI.`,
+            )}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#aksantara" className="btn bg-aksantara hover:bg-aksantara-dark">{t("Coba menulis aksara", "Try writing a script")}</a>
+            <a href="#pembatik" className="btn bg-white text-pembatik hover:bg-mori">{t("Coba merancang batik", "Try designing batik")}</a>
+          </div>
+        </div>
+        <div className="relative min-h-80 sm:min-h-[28rem]">
+          <Image
+            src="/kain/alas-alasan.webp"
+            alt={t("Batik Alas-alasan: harimau, gajah, burung, dan hewan lain berwarna cokelat di atas biru nila", "Alas-alasan batik: tigers, elephants, birds and other animals in brown on indigo")}
+            fill
+            preload
+            sizes="(min-width: 1024px) 55vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      </section>
+
+      <section className="border-t-4 border-soga bg-kain text-white" aria-labelledby="tulisan">
+        <div className="overflow-hidden">
+          <Image
+            src="/kain/tulisan.webp"
+            alt={t("Sebaris tulisan tangan aksara Jawa berwarna putih di tepi kain", "A line of handwritten Javanese script in white along the edge of the cloth")}
+            width={1578}
+            height={162}
+            sizes="(min-width: 640px) 100vw, 118vw"
+            className="relative left-1/2 w-[118%] max-w-none -translate-x-1/2 sm:w-full"
+          />
+        </div>
+        <div className="container-page grid gap-x-12 gap-y-3 py-10 lg:grid-cols-[1fr_1.4fr]">
+          <h2 id="tulisan" className="text-2xl font-extrabold leading-tight tracking-tight">{t("Tulisan ini ada di tepi kain yang sama.", "This line runs along the edge of the same cloth.")}</h2>
+          <p className="max-w-2xl leading-relaxed text-white/85">
+            {t(
+              "Kain Alas-alasan ini dibuat sebelum 1891 dan kini tersimpan di museum di Belanda. Model kami belum bisa membaca tulisan tangan seperti ini. ",
+              "This Alas-alasan cloth was made before 1891 and is now in a museum collection in the Netherlands. Our model cannot read handwriting like this yet. ",
+            )}
+            <a href={`mailto:${KONTAK.email}?subject=${encodeURIComponent(t("Tulisan di kain Alas-alasan", "The inscription on the Alas-alasan cloth"))}`} className="tautan">{t("Kalau kamu bisa, beri tahu kami bunyinya.", "If you can, tell us what it says.")}</a>
+          </p>
+        </div>
+      </section>
+
+      <div className="grid text-white lg:grid-cols-2">
+        <section id="aksantara" className="bg-aksantara px-5 py-14 sm:px-8 lg:py-20" aria-labelledby="judul-aksantara">
+          <div className="mx-auto max-w-lg">
+            <h2 id="judul-aksantara" className="text-4xl font-extrabold tracking-tight sm:text-5xl">Aksantara</h2>
+            <p className="mb-8 mt-4 text-lg leading-relaxed lg:min-h-[5.5rem]">{t("Menghimpun tulisan tangan aksara daerah supaya komputer, dan generasi berikutnya, bisa membacanya.", "Collecting handwriting in regional scripts so that computers, and the next generation, can read them.")}</p>
+            <CobaAksara />
+            <p className="mt-8 text-center"><a href={ke(AKSANTARA, "/")} className="btn bg-white text-aksantara-dark hover:bg-mori">{t("Buka Aksantara", "Open Aksantara")}</a></p>
+          </div>
+        </section>
+        <section id="pembatik" className="bg-pembatik px-5 py-14 sm:px-8 lg:py-20" aria-labelledby="judul-pembatik">
+          <div className="mx-auto max-w-lg">
+            <h2 id="judul-pembatik" className="text-4xl font-extrabold tracking-tight sm:text-5xl">Pembatik</h2>
+            <p className="mb-8 mt-4 text-lg leading-relaxed lg:min-h-[5.5rem]">{t("Mengenalkan motif batik dan ceritanya, serta menyediakan alat untuk merancang pola sendiri.", "Introducing batik motifs and their stories, with tools for designing patterns of your own.")}</p>
+            <CobaBatik />
+            <p className="mt-8 text-center">
+              {PEMBATIK ? <a href={ke(PEMBATIK, "/")} className="btn bg-white text-pembatik-dark hover:bg-mori">{t("Buka Pembatik", "Open Pembatik")}</a> : <b>{t("Situs lengkapnya segera tayang.", "The full site is coming soon.")}</b>}
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <section className="container-page py-20" aria-labelledby="judul-tujuan">
+        <h2 id="judul-tujuan" className="h2 max-w-2xl">{t("Dua warisan, tiga cara untuk terlibat", "Two traditions, three ways in")}</h2>
+        <div className="mt-10 border-b border-line">
+          {tujuan.map(([judul, a, b]) => (
+            <div key={judul} className="grid gap-x-10 gap-y-4 border-t border-line py-7 md:grid-cols-[10rem_1fr_1fr]">
+              <h3 className="text-2xl font-extrabold tracking-tight">{judul}</h3>
+              <p className="leading-relaxed">
+                <b className="block text-sm text-aksantara-dark">Aksantara</b>
+                <a href={ke(AKSANTARA, a[1])} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-current">{a[0]}</a>
+              </p>
+              <p className="leading-relaxed">
+                <b className="block text-sm text-pembatik">Pembatik</b>
+                {PEMBATIK ? <a href={ke(PEMBATIK, b[1])} className="underline decoration-line decoration-2 underline-offset-4 hover:decoration-current">{b[0]}</a> : b[0]}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6"><a href={DATASET} className="tautan">{t("Unduh dataset aksara di Mendeley Data", "Download the script dataset from Mendeley Data")}</a></p>
+      </section>
+
+      <section id="status" className="bg-mori" aria-labelledby="judul-status">
+        <div className="container-page py-20">
+          <h2 id="judul-status" className="h2">{t("Sampai mana sekarang", "Where things stand")}</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-3">
+            {status.map((s) => (
+              <div key={s.judul}>
+                <h3 className="text-xl font-extrabold tracking-tight">{s.judul}</h3>
+                <ul className="mt-4 space-y-3 leading-relaxed text-ink/85">
+                  {s.isi.map((x) => <li key={x}>{x}.</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="kolaborasi" className="bg-kain text-white" aria-labelledby="judul-kolaborasi">
+        <div className="container-page grid gap-x-12 gap-y-6 py-20 lg:grid-cols-[1.2fr_1fr]">
+          <h2 id="judul-kolaborasi" className="h2">{t("Kami mencari pembaca aksara, pembatik, peneliti, dan museum.", "We are looking for script readers, batik makers, researchers and museums.")}</h2>
+          <div>
+            <p className="leading-relaxed text-white/85">
+              {t("Koreksi satu makna motif atau satu bentuk huruf sudah sangat membantu. Lestantara dikelola oleh ", "Correcting a single motif meaning or letter shape already helps. Lestantara is run by the ")}
+              {t(KONTAK.tim, KONTAK.timEn)}.
+            </p>
+            <a href={`mailto:${KONTAK.email}`} className="btn mt-6 bg-white text-ink hover:bg-mori">{t("Kirim email", "Send an email")}</a>
+            <p className="mt-3 text-sm text-white/85">{KONTAK.email}</p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
