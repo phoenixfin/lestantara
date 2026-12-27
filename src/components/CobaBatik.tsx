@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useLang, useT } from "@/components/LangProvider";
 import { MOTIF, WARNA } from "@/data/coba";
-import { PEMBATIK } from "@/lib/config";
+import { aset, PEMBATIK } from "@/lib/config";
 import { localePath } from "@/lib/i18n";
 
 /** Pratinjau pola: motif × warna, dari ubin yang sudah digambar saat build. */
@@ -19,7 +19,7 @@ export default function CobaBatik() {
         role="img"
         aria-label={t(`Pola ${m.nama}, ${warna}`, `${m.nama} pattern, ${warna}`)}
         className="mx-auto aspect-square w-full max-w-[26rem] rounded-2xl"
-        style={{ backgroundImage: `url(/tile/${m.id}-${w.id})`, backgroundSize: "62%" }}
+        style={{ backgroundImage: `url(${aset(`/tile/${m.id}-${w.id}.svg`)})`, backgroundSize: "62%" }}
       />
       <div role="group" aria-label={t("Pilih motif", "Choose a motif")} className="mt-4 flex flex-wrap justify-center gap-2">
         {MOTIF.map((x) => (

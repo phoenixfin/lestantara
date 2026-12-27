@@ -7,11 +7,15 @@ npm install
 npm run dev
 ```
 
+## Deploy
+
+Setiap push ke `main` dibangun dan dipasang ke GitHub Pages oleh `.github/workflows/pages.yml`. Situsnya statis (`output: "export"`), jadi tidak ada pengalihan bahasa otomatis; pengunjung memilih lewat tombol di menu.
+
 ## Mengubah
 
 - **Nama situs:** `SITE.name` di `src/lib/config.ts`.
-- **Alamat Pembatik:** isi `NEXT_PUBLIC_PEMBATIK_URL`. Selama kosong, situs menulis "segera tayang".
-- **Isi halaman:** `src/app/[lang]/page.tsx`, dengan `t("Indonesia", "English")`.
+- **Alamat Pembatik:** isi repository variable `PEMBATIK_URL` di GitHub (lokal: `NEXT_PUBLIC_PEMBATIK_URL`), lalu jalankan ulang workflow. Selama kosong, situs menulis "segera tayang".
+- **Isi halaman:** `src/components/Beranda.tsx`, dengan `t("Indonesia", "English")`.
 - **Huruf, motif, dan warna yang bisa dicoba:** `src/data/coba.ts`.
 
 `src/lib/batik/` disalin dari Pembatik. Kalau mesin polanya berubah di sana, salin ulang.

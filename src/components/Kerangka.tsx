@@ -1,12 +1,10 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Noto_Sans_Balinese, Noto_Sans_Batak, Noto_Sans_Buginese, Noto_Sans_Javanese, Noto_Sans_Sundanese, Plus_Jakarta_Sans } from "next/font/google";
-import { notFound } from "next/navigation";
 import LangProvider from "@/components/LangProvider";
 import Navbar from "@/components/Navbar";
 import { KAIN_SUMBER, SITE, siteText } from "@/lib/config";
-import { isLang, LANGS, translator } from "@/lib/i18n";
-import { getLang } from "@/lib/lang";
-import "../globals.css";
+import { alternates, translator, type Lang } from "@/lib/i18n";
+import "@/app/globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const javanese = Noto_Sans_Javanese({ subsets: ["javanese"], variable: "--font-javanese", display: "swap", preload: false });
@@ -16,24 +14,20 @@ const buginese = Noto_Sans_Buginese({ subsets: ["buginese"], weight: "400", vari
 const batak = Noto_Sans_Batak({ subsets: ["batak"], weight: "400", variable: "--font-batak", display: "swap", preload: false });
 const HURUF = [jakarta, javanese, sundanese, balinese, buginese, batak].map((f) => f.variable).join(" ");
 
-export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
-
-export async function generateMetadata(): Promise<Metadata> {
-  const lang = await getLang();
+/** Metadata halaman per bahasa. */
+export function metaSitus(lang: Lang): Metadata {
   const { tagline, description } = siteText(lang);
   const title = `${SITE.name}: ${tagline}`;
   return {
-    metadataBase: new URL(SITE.url),
-    title: { default: title, template: `%s · ${SITE.name}` },
+    title,
     description,
-    openGraph: { title, description, locale: lang === "en" ? "en_GB" : "id_ID", type: "website", images: ["/kain/og.jpg"] },
+    alternates: alternates(lang),
+    openGraph: { title, description, locale: lang === "en" ? "en_GB" : "id_ID", type: "website", images: [`${SITE.url}/kain/og.jpg`] },
   };
 }
-export const viewport: Viewport = { themeColor: "#0f1a30" };
 
-export default async function RootLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
-  const { lang } = await params;
-  if (!isLang(lang)) notFound();
+/** Kerangka HTML bersama untuk kedua bahasa dan halaman 404. */
+export default function Kerangka({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const t = translator(lang);
   return (
     <html lang={lang} className={HURUF}>

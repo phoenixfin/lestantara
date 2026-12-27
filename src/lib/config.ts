@@ -5,10 +5,12 @@ export const SITE = {
   name: "Lestantara",
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "") ||
     "http://localhost:3000"
   ).replace(/\/$/, ""),
 } as const;
+
+/** Awalan alamat bila situs tidak berada di akar domain, mis. "/lestantara". Tautan `next/link` sudah menambahkannya sendiri. */
+export const aset = (p: string) => (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + p;
 
 export const siteText = (lang: Lang) =>
   lang === "en"

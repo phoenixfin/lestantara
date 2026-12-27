@@ -1,17 +1,11 @@
-import type { Metadata } from "next";
-import Image from "next/image";
 import CobaAksara from "@/components/CobaAksara";
 import CobaBatik from "@/components/CobaBatik";
-import { AKSANTARA, DATASET, KONTAK, PEMBATIK, SITE } from "@/lib/config";
-import { alternates, localePath, translator } from "@/lib/i18n";
-import { getLang } from "@/lib/lang";
+import { AKSANTARA, aset, DATASET, KONTAK, PEMBATIK, SITE } from "@/lib/config";
+import { localePath, translator, type Lang } from "@/lib/i18n";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: alternates(await getLang(), "/") };
-}
-
-export default async function Beranda() {
-  const lang = await getLang();
+// Gambar memakai <img> biasa karena GitHub Pages tidak punya pengoptimal gambar; ukuran kecilnya sudah disiapkan di public/kain.
+/* eslint-disable @next/next/no-img-element */
+export default function Beranda({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const ke = (situs: string, p: string) => situs + (localePath(lang, p) === "/" ? "" : localePath(lang, p));
 
@@ -76,26 +70,25 @@ export default async function Beranda() {
           </div>
         </div>
         <div className="relative min-h-80 sm:min-h-[28rem]">
-          <Image
-            src="/kain/alas-alasan.webp"
-            alt={t("Batik Alas-alasan: harimau, gajah, burung, dan hewan lain berwarna cokelat di atas biru nila", "Alas-alasan batik: tigers, elephants, birds and other animals in brown on indigo")}
-            fill
-            preload
+          <img
+            src={aset("/kain/alas-alasan.webp")}
+            srcSet={`${aset("/kain/alas-alasan-900.webp")} 900w, ${aset("/kain/alas-alasan.webp")} 1677w`}
             sizes="(min-width: 1024px) 55vw, 100vw"
-            className="object-cover"
+            alt={t("Batik Alas-alasan: harimau, gajah, burung, dan hewan lain berwarna cokelat di atas biru nila", "Alas-alasan batik: tigers, elephants, birds and other animals in brown on indigo")}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
       </section>
 
       <section className="border-t-4 border-soga bg-kain text-white" aria-labelledby="tulisan">
         <div className="overflow-hidden">
-          <Image
-            src="/kain/tulisan.webp"
+          <img
+            src={aset("/kain/tulisan.webp")}
             alt={t("Sebaris tulisan tangan aksara Jawa berwarna putih di tepi kain", "A line of handwritten Javanese script in white along the edge of the cloth")}
             width={1578}
             height={162}
-            sizes="(min-width: 640px) 100vw, 118vw"
-            className="relative left-1/2 w-[118%] max-w-none -translate-x-1/2 sm:w-full"
+            className="relative left-1/2 h-auto w-[118%] max-w-none -translate-x-1/2 sm:w-full"
           />
         </div>
         <div className="container-page grid gap-x-12 gap-y-3 py-10 lg:grid-cols-[1fr_1.4fr]">

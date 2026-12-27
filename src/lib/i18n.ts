@@ -1,32 +1,20 @@
-/**
- * Dua bahasa: Indonesia (default, tanpa awalan URL) dan Inggris (awalan /en).
- * `src/proxy.ts` menulis-ulang alamat tanpa awalan ke segmen [lang]=id secara internal.
- */
-export const LANGS = ["id", "en"] as const;
-export type Lang = (typeof LANGS)[number];
+import { SITE } from "@/lib/config";
 
-/** Nama cookie untuk pilihan bahasa yang dibuat pengunjung sendiri. */
-export const LANG_COOKIE = "lang";
-
-export const isLang = (v: unknown): v is Lang => v === "id" || v === "en";
-export const toLang = (v: unknown): Lang => (v === "en" ? "en" : "id");
+/** Dua bahasa: Indonesia di akar situs, Inggris di /en. */
+export type Lang = "id" | "en";
 
 /** Pemilih teks: `const t = translator(lang); t("Halo", "Hello")`. */
 export const translator = (lang: Lang) => <T,>(id: T, en: T): T => (lang === "en" ? en : id);
 
-/** Alamat internal sesuai bahasa. Tautan luar, jangkar, dan berkas statis dibiarkan. */
+/** Alamat sesuai bahasa: "/" → "/en", "/#status" → "/en#status". */
 export function localePath(lang: Lang, href: string): string {
-  if (lang !== "en" || !href.startsWith("/") || href.startsWith("//")) return href;
-  if (href === "/en" || href.startsWith("/en/") || /^\/[^?#]*\.[a-z0-9]+($|[?#])/i.test(href)) return href;
-  if (href === "/") return "/en";
-  return href.startsWith("/?") || href.startsWith("/#") ? `/en${href.slice(1)}` : `/en${href}`;
+  if (lang !== "en" || !href.startsWith("/")) return href;
+  return href === "/" || href.startsWith("/#") ? `/en${href.slice(1)}` : `/en${href}`;
 }
 
-/** Buang awalan bahasa dari pathname. */
-export const stripLang = (pathname: string): string => pathname.replace(/^\/(en|id)(?=\/|$)/, "") || "/";
-
-/** `alternates` untuk metadata Next (canonical + hreflang). `path` tanpa awalan bahasa, mis. "/motif". */
-export function alternates(lang: Lang, path: string) {
-  const en = localePath("en", path);
-  return { canonical: lang === "en" ? en : path, languages: { id: path, en, "x-default": path } };
+/** Canonical dan hreflang untuk beranda. */
+export function alternates(lang: Lang) {
+  const id = `${SITE.url}/`;
+  const en = `${SITE.url}/en/`;
+  return { canonical: lang === "en" ? en : id, languages: { id, en, "x-default": id } };
 }

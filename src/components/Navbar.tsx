@@ -1,9 +1,10 @@
 "use client";
 
 import { useLang, useT } from "@/components/LangProvider";
+import NextLink from "next/link";
 import Link from "@/components/LocaleLink";
 import { SITE } from "@/lib/config";
-import { LANG_COOKIE, localePath } from "@/lib/i18n";
+import { localePath } from "@/lib/i18n";
 
 export default function Navbar() {
   const t = useT();
@@ -23,18 +24,15 @@ export default function Navbar() {
           <Link href="/#pembatik" className="hidden rounded-lg px-3 py-2.5 hover:underline sm:block">Pembatik</Link>
           <Link href="/#status" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Sampai mana", "Progress")}</Link>
           <Link href="/#kolaborasi" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Kolaborasi", "Collaborate")}</Link>
-          <a
+          <NextLink
             href={localePath(lain, "/")}
             hrefLang={lain}
             lang={lain}
             aria-label={lain === "en" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
-            onClick={() => {
-              document.cookie = `${LANG_COOKIE}=${lain}; path=/; max-age=31536000; samesite=lax`;
-            }}
             className="ml-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border-2 border-ink text-xs font-extrabold hover:bg-ink hover:text-white"
           >
             {lain.toUpperCase()}
-          </a>
+          </NextLink>
         </nav>
       </div>
     </header>
