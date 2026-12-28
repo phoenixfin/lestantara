@@ -1,6 +1,6 @@
 import CobaAksara from "@/components/CobaAksara";
 import CobaBatik from "@/components/CobaBatik";
-import { AKSANTARA, aset, DATASET, KONTAK, PEMBATIK, SITE } from "@/lib/config";
+import { AKSANTARA, aset, BAHANUSA, BAYANGKIT, DATASET, KONTAK, PEMBATIK, SITE, SONGKETIK } from "@/lib/config";
 import { localePath, translator, type Lang } from "@/lib/i18n";
 
 // Gambar memakai <img> biasa karena GitHub Pages tidak punya pengoptimal gambar; ukuran kecilnya sudah disiapkan di public/kain.
@@ -28,6 +28,36 @@ export default function Beranda({ lang }: { lang: Lang }) {
     ],
   ];
 
+  const rintisan = [
+    {
+      nama: "Bahanusa", situs: BAHANUSA, latar: "bg-[#1f5c46]",
+      isi: t("Rekam bahasa Jawa atau Sunda dengan logatmu, dalam bentuk akrab dan hormat.", "Record Javanese or Sundanese in your own accent, in familiar and respectful forms."),
+      ajakan: t("Coba rekam suaramu", "Try recording your voice"),
+      gambar: (
+        <span lang="jv" className="flex h-52 flex-col justify-center gap-2 bg-[#123a2c] px-6 text-2xl font-extrabold leading-tight tracking-tight">
+          <span>Kowe wis mangan?</span>
+          <span className="text-[#f3c08a]">Panjenengan sampun dhahar?</span>
+        </span>
+      ),
+    },
+    {
+      nama: "Songketik", situs: SONGKETIK, latar: "bg-[#6b2148]",
+      isi: t("Rancang motif songket atau ikat benang demi benang, dan lihat apakah bisa ditenun.", "Design a songket or ikat motif thread by thread, and see whether it can be woven."),
+      ajakan: t("Mulai menenun", "Start weaving"),
+      gambar: <img src={aset("/rintisan/songket.webp")} alt={t("Kain songket berbenang emas dari awal abad ke-19", "Songket cloth with gold thread, early 19th century")} loading="lazy" className="h-52 w-full object-cover" />,
+    },
+    {
+      nama: "Bayangkit", situs: BAYANGKIT, latar: "bg-[#8a3b12]",
+      isi: t("Mainkan bayangan wayang di kelir, dan kenali dua belas tokoh Ramayana.", "Play wayang shadows on the screen, and meet twelve characters of the Ramayana."),
+      ajakan: t("Buka panggung", "Open the stage"),
+      gambar: (
+        <span className="flex h-52 items-end justify-center bg-[radial-gradient(ellipse_70%_95%_at_50%_35%,#ffe9b0,#f7c869_40%,#d98a33_80%,#b8661f)]">
+          <img src={aset("/rintisan/hanoman.webp")} alt={t("Bayangan Hanoman di kelir", "Hanoman’s shadow on the screen")} loading="lazy" className="h-[88%] w-auto" />
+        </span>
+      ),
+    },
+  ];
+
   const status = [
     {
       judul: t("Sudah bisa dipakai", "Ready to use"),
@@ -42,6 +72,7 @@ export default function Beranda({ lang }: { lang: Lang }) {
       isi: [
         t("Pembacaan aksara dari foto. Modelnya baru mengenal aksara Jawa dasar dan belum bisa diandalkan untuk tulisan tangan", "Reading scripts from photos. The model only knows basic Javanese letters and is not yet reliable on handwriting"),
         t("Transfer gaya batik. Modelnya dilatih dengan lukisan umum, belum khusus batik", "Batik style transfer. The model was trained on general paintings, not on batik"),
+        t("Bahanusa, Songketik, dan Bayangkit. Alatnya bisa dicoba, tetapi isinya belum ditinjau ahli dan modelnya belum dilatih", "Bahanusa, Songketik and Bayangkit. The tools can be tried, but experts have not reviewed the content and no models have been trained"),
       ],
     },
     {
@@ -60,8 +91,8 @@ export default function Beranda({ lang }: { lang: Lang }) {
           <h1 className="text-balance text-5xl font-extrabold leading-[1.02] tracking-tight xl:text-6xl">{t("Sehelai kain, sebaris aksara.", "One cloth, one line of script.")}</h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">
             {t(
-              `Batik dan aksara daerah sejak dulu berbagi tempat yang sama. ${SITE.name} menaungi dua proyek yang membantu keduanya tetap dikenal, dipakai, dan diteliti, dengan bantuan AI.`,
-              `Batik and regional scripts have long shared the same space. ${SITE.name} is home to two projects that help keep both known, used and studied, with the help of AI.`,
+              `Batik dan aksara daerah sejak dulu berbagi tempat yang sama. ${SITE.name} menaungi proyek yang membantu keduanya, dan warisan lain di sekitarnya, tetap dikenal, dipakai, dan diteliti dengan bantuan AI.`,
+              `Batik and regional scripts have long shared the same space. ${SITE.name} is home to projects that help keep both, and the heritage around them, known, used and studied with the help of AI.`,
             )}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -124,8 +155,28 @@ export default function Beranda({ lang }: { lang: Lang }) {
         </section>
       </div>
 
+      <section id="rintisan" className="container-page pt-20" aria-labelledby="judul-rintisan">
+        <h2 id="judul-rintisan" className="h2 max-w-2xl">{t("Tiga rintisan baru: bahasa, tenun, dan wayang", "Three new pilots: language, weaving and wayang")}</h2>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {rintisan.map((r) => (
+            <a key={r.nama} href={ke(r.situs, "/")} className={`group flex flex-col overflow-hidden rounded-2xl text-white ${r.latar}`}>
+              {r.gambar}
+              <span className="flex flex-1 flex-col p-6">
+                <span className="text-3xl font-extrabold tracking-tight">{r.nama}</span>
+                <span className="mb-5 mt-3 leading-relaxed">{r.isi}</span>
+                <span className="mt-auto font-bold underline underline-offset-4 group-hover:no-underline">{r.ajakan}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-muted">
+          {t("Songket: Cooper Hewitt, domain publik. Siluet Hanoman: Fandi Zuliyanto, ", "Songket: Cooper Hewitt, public domain. Hanoman silhouette: Fandi Zuliyanto, ")}
+          <a href="https://commons.wikimedia.org/wiki/File:Hanoman.svg" className="underline">Wikimedia Commons</a>, CC BY-SA 4.0.
+        </p>
+      </section>
+
       <section className="container-page py-20" aria-labelledby="judul-tujuan">
-        <h2 id="judul-tujuan" className="h2 max-w-2xl">{t("Dua warisan, tiga cara untuk terlibat", "Two traditions, three ways in")}</h2>
+        <h2 id="judul-tujuan" className="h2 max-w-2xl">{t("Tiga cara untuk terlibat di Aksantara dan Pembatik", "Three ways into Aksantara and Pembatik")}</h2>
         <div className="mt-10 border-b border-line">
           {tujuan.map(([judul, a, b]) => (
             <div key={judul} className="grid gap-x-10 gap-y-4 border-t border-line py-7 md:grid-cols-[10rem_1fr_1fr]">

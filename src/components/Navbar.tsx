@@ -22,6 +22,7 @@ export default function Navbar() {
         <nav aria-label={t("Navigasi utama", "Main navigation")} className="flex items-center gap-1 text-sm font-bold">
           <Link href="/#aksantara" className="hidden rounded-lg px-3 py-2.5 hover:underline sm:block">Aksantara</Link>
           <Link href="/#pembatik" className="hidden rounded-lg px-3 py-2.5 hover:underline sm:block">Pembatik</Link>
+          <Link href="/#rintisan" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Rintisan", "Pilots")}</Link>
           <Link href="/#status" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Sampai mana", "Progress")}</Link>
           <Link href="/#kolaborasi" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Kolaborasi", "Collaborate")}</Link>
           <NextLink

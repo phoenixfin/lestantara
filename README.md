@@ -1,6 +1,6 @@
 # Lestantara
 
-Lestantara = lestari + nusantara. Halaman payung untuk [Aksantara](https://aksantara.ai.id) (aksara daerah) dan Pembatik (batik). Satu halaman, dua bahasa: Indonesia di `/`, Inggris di `/en`.
+Lestantara = lestari + nusantara. Halaman payung untuk [Aksantara](https://aksantara.ai.id) (aksara daerah) dan Pembatik (batik), beserta tiga rintisan: Bahanusa (bahasa daerah), Songketik (tenun), dan Bayangkit (wayang). Satu halaman, dua bahasa: Indonesia di `/`, Inggris di `/en`.
 
 ```powershell
 npm install
@@ -15,6 +15,7 @@ Setiap push ke `main` dibangun dan dipasang ke GitHub Pages oleh `.github/workfl
 
 - **Nama situs:** `SITE.name` di `src/lib/config.ts`.
 - **Alamat Pembatik:** isi repository variable `PEMBATIK_URL` di GitHub (lokal: `NEXT_PUBLIC_PEMBATIK_URL`), lalu jalankan ulang workflow. Selama kosong, situs menulis "segera tayang".
+- **Alamat rintisan:** `BAHANUSA`, `SONGKETIK`, dan `BAYANGKIT` di `src/lib/config.ts`.
 - **Isi halaman:** `src/components/Beranda.tsx`, dengan `t("Indonesia", "English")`.
 - **Huruf, motif, dan warna yang bisa dicoba:** `src/data/coba.ts`.
 
@@ -23,3 +24,5 @@ Setiap push ke `main` dibangun dan dipasang ke GitHub Pages oleh `.github/workfl
 ## Kredit
 
 Foto kain: Alas-alasan, RV-847-100, Nationaal Museum van Wereldculturen, domain publik. Diputar 90 derajat supaya tulisannya tegak, lalu dipotong.
+
+Di `public/rintisan/`: songket dari Cooper Hewitt (CH 18345561), domain publik; siluet Hanoman dari ilustrasi Fandi Zuliyanto (Wikimedia Commons), CC BY-SA 4.0.

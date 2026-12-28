@@ -16,16 +16,21 @@ export const siteText = (lang: Lang) =>
   lang === "en"
     ? {
         tagline: "Indonesian cultural heritage, with AI",
-        description: "Lestantara brings together two projects on Indonesian heritage: Aksantara for regional scripts and Pembatik for batik.",
+        description: "Lestantara brings together projects on Indonesian heritage: regional scripts, batik, regional languages, woven cloth and wayang.",
       }
     : {
         tagline: "Warisan budaya Nusantara, dengan AI",
-        description: "Lestantara menaungi dua proyek tentang warisan Indonesia: Aksantara untuk aksara daerah dan Pembatik untuk batik.",
+        description: "Lestantara menaungi proyek tentang warisan Indonesia: aksara daerah, batik, bahasa daerah, tenun, dan wayang.",
       };
 
 export const AKSANTARA = "https://aksantara.ai.id";
 /** Kosong selama Pembatik belum tayang. */
 export const PEMBATIK = (process.env.NEXT_PUBLIC_PEMBATIK_URL ?? "").replace(/\/$/, "");
+
+/** Proyek rintisan: situsnya bisa dicoba, modelnya belum dilatih. */
+export const BAHANUSA = "https://bahanusa.vercel.app";
+export const SONGKETIK = "https://songketik.vercel.app";
+export const BAYANGKIT = "https://bayangkit.vercel.app";
 
 export const DATASET = "https://data.mendeley.com/datasets/vfj32bpjsf/3";
 export const KAIN_SUMBER =
