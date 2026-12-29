@@ -1,6 +1,6 @@
 # Lestantara
 
-Lestantara = lestari + nusantara. Halaman payung untuk [Aksantara](https://aksantara.ai.id) (aksara daerah) dan Pembatik (batik), beserta tiga rintisan: Bahanusa (bahasa daerah), Songketik (tenun), dan Bayangkit (wayang). Satu halaman, dua bahasa: Indonesia di `/`, Inggris di `/en`.
+Lestantara = lestari + nusantara. Halaman payung untuk [Aksantara](https://aksantara.ai.id) (aksara daerah) dan Pembatik (batik), beserta tiga rintisan: Bahanusa (bahasa daerah), Songketik (tenun), dan Bayangkit (wayang). Beranda dan tawaran riset (`/riset`), dalam dua bahasa: Indonesia di `/`, Inggris di `/en`.
 
 ```powershell
 npm install
@@ -16,6 +16,7 @@ Setiap push ke `main` dibangun dan dipasang ke GitHub Pages oleh `.github/workfl
 - **Nama situs:** `SITE.name` di `src/lib/config.ts`.
 - **Alamat Pembatik:** isi repository variable `PEMBATIK_URL` di GitHub (lokal: `NEXT_PUBLIC_PEMBATIK_URL`), lalu jalankan ulang workflow. Selama kosong, situs menulis "segera tayang".
 - **Alamat rintisan:** `BAHANUSA`, `SONGKETIK`, dan `BAYANGKIT` di `src/lib/config.ts`.
+- **Tawaran riset:** `src/data/riset.ts`. Kode topik (mis. `AKS-1`) sudah disebut di email dan proposal, jadi jangan dipakai ulang untuk topik lain.
 - **Isi halaman:** `src/components/Beranda.tsx`, dengan `t("Indonesia", "English")`.
 - **Huruf, motif, dan warna yang bisa dicoba:** `src/data/coba.ts`.
 

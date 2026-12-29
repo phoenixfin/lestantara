@@ -1,6 +1,7 @@
 import CobaAksara from "@/components/CobaAksara";
 import CobaBatik from "@/components/CobaBatik";
 import { AKSANTARA, aset, BAHANUSA, BAYANGKIT, DATASET, KONTAK, PEMBATIK, SITE, SONGKETIK } from "@/lib/config";
+import Link from "@/components/LocaleLink";
 import { localePath, translator, type Lang } from "@/lib/i18n";
 
 // Gambar memakai <img> biasa karena GitHub Pages tidak punya pengoptimal gambar; ukuran kecilnya sudah disiapkan di public/kain.
@@ -219,7 +220,10 @@ export default function Beranda({ lang }: { lang: Lang }) {
               {t("Koreksi satu makna motif atau satu bentuk huruf sudah sangat membantu. Lestantara dikelola oleh ", "Correcting a single motif meaning or letter shape already helps. Lestantara is run by the ")}
               {t(KONTAK.tim, KONTAK.timEn)}.
             </p>
-            <a href={`mailto:${KONTAK.email}`} className="btn mt-6 bg-white text-ink hover:bg-mori">{t("Kirim email", "Send an email")}</a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/riset" className="btn bg-white text-ink hover:bg-mori">{t("Lihat tawaran riset", "See research topics")}</Link>
+              <a href={`mailto:${KONTAK.email}`} className="btn border-2 border-white hover:bg-white hover:text-ink">{t("Kirim email", "Send an email")}</a>
+            </div>
             <p className="mt-3 text-sm text-white/85">{KONTAK.email}</p>
           </div>
         </div>

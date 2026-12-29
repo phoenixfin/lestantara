@@ -12,9 +12,9 @@ export function localePath(lang: Lang, href: string): string {
   return href === "/" || href.startsWith("/#") ? `/en${href.slice(1)}` : `/en${href}`;
 }
 
-/** Canonical dan hreflang untuk beranda. */
-export function alternates(lang: Lang) {
-  const id = `${SITE.url}/`;
-  const en = `${SITE.url}/en/`;
+/** Canonical dan hreflang; `path` tanpa garis miring di akhir, mis. "/riset". */
+export function alternates(lang: Lang, path = "") {
+  const id = `${SITE.url}${path}/`;
+  const en = `${SITE.url}/en${path}/`;
   return { canonical: lang === "en" ? en : id, languages: { id, en, "x-default": id } };
 }

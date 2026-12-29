@@ -2,6 +2,7 @@
 
 import { useLang, useT } from "@/components/LangProvider";
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import { SITE } from "@/lib/config";
 import { localePath } from "@/lib/i18n";
@@ -9,6 +10,7 @@ import { localePath } from "@/lib/i18n";
 export default function Navbar() {
   const t = useT();
   const lain = useLang() === "en" ? "id" : "en";
+  const halaman = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="container-page flex h-16 items-center justify-between gap-4">
@@ -23,10 +25,11 @@ export default function Navbar() {
           <Link href="/#aksantara" className="hidden rounded-lg px-3 py-2.5 hover:underline sm:block">Aksantara</Link>
           <Link href="/#pembatik" className="hidden rounded-lg px-3 py-2.5 hover:underline sm:block">Pembatik</Link>
           <Link href="/#rintisan" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Rintisan", "Pilots")}</Link>
-          <Link href="/#status" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Sampai mana", "Progress")}</Link>
-          <Link href="/#kolaborasi" className="hidden rounded-lg px-3 py-2.5 hover:underline md:block">{t("Kolaborasi", "Collaborate")}</Link>
+          <Link href="/riset" className="rounded-lg px-3 py-2.5 hover:underline">{t("Riset", "Research")}</Link>
+          <Link href="/#status" className="hidden rounded-lg px-3 py-2.5 hover:underline lg:block">{t("Sampai mana", "Progress")}</Link>
+          <Link href="/#kolaborasi" className="hidden rounded-lg px-3 py-2.5 hover:underline lg:block">{t("Kolaborasi", "Collaborate")}</Link>
           <NextLink
-            href={localePath(lain, "/")}
+            href={localePath(lain, halaman)}
             hrefLang={lain}
             lang={lain}
             aria-label={lain === "en" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
